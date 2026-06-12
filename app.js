@@ -26,7 +26,7 @@ const updateDisplay = () => {
         resultElement.innerText = `${prevOparand} ${oparation} ${result}`;
     } else{
 
-        resultElement.innerText=result;
+        resultElement.innerText=result || '0';
     }
 
 }
@@ -45,8 +45,8 @@ const selectOparator = (oparatorValue) =>{
 
 const calculateResulet = ()=>{
     let temp;
-    let prev = prevOparand;
-    let curent = result;
+let prev = parseFloat(prevOparand);
+let curent = parseFloat(result);
 
     if(isNaN(prev) || isNaN(curent)) return;
 
@@ -90,6 +90,59 @@ equalbtn.addEventListener('click',()=>{
     if(result ==='') return;
     calculateResulet();
     updateDisplay();
+});
+
+document.addEventListener('keydown', (event) => {
+    const key = event.key;
+
+    // Numbers
+    if (!isNaN(key)) {
+        appandNumber(key);
+    }
+
+    // Decimal
+    else if (key === '.') {
+        appandNumber('.');
+    }
+
+    // Operators
+    else if (key === '+') {
+        selectOparator('+');
+    }
+
+    else if (key === '-') {
+        selectOparator('-');
+    }
+
+    else if (key === '*') {
+        selectOparator('X');
+    }
+
+    else if (key === '/') {
+        selectOparator('/');
+    }
+
+    // Equal / Enter
+    else if (key === 'Enter' || key === '=') {
+        if (result === '') return;
+
+        calculateResulet();
+        updateDisplay();
+    }
+
+    // Backspace
+    else if (key === 'Backspace') {
+        result = result.slice(0, -1);
+        updateDisplay();
+    }
+
+    // Escape = Clear
+    else if (key === 'Escape') {
+        result = '';
+        prevOparand = '';
+        oparation = '';
+        updateDisplay();
+    }
 });
 
 clearbtn.addEventListener('click',()=>{
